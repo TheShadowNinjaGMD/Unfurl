@@ -1,0 +1,64 @@
+name: Unfurl
+options:
+  bundleIdPrefix: dev.unfurl
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  UnfurlCore:
+    path: UnfurlCore
+targets:
+  Unfurl:
+    type: application
+    platform: macOS
+    sources: [Unfurl]
+    dependencies:
+      - package: UnfurlCore
+      - target: UnfurlPreview
+        embed: true
+    entitlements:
+      path: Unfurl/Unfurl.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups: [group.dev.unfurl.shared]
+    info:
+      path: Unfurl/Info.plist
+      properties:
+        CFBundleDisplayName: Unfurl
+        LSMinimumSystemVersion: "14.0"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.unfurl.app
+        GENERATE_INFOPLIST_FILE: NO
+  UnfurlPreview:
+    type: app-extension
+    platform: macOS
+    sources: [UnfurlPreview]
+    dependencies:
+      - package: UnfurlCore
+    entitlements:
+      path: UnfurlPreview/UnfurlPreview.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true
+        com.apple.security.application-groups: [group.dev.unfurl.shared]
+    info:
+      path: UnfurlPreview/Info.plist
+      properties:
+        CFBundleDisplayName: Unfurl Preview
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.quicklook.preview
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PreviewViewController
+          NSExtensionAttributes:
+            QLIsDataBasedPreview: false
+            QLSupportedContentTypes:
+              - net.daringfireball.markdown
+              - public.comma-separated-values-text
+              - public.tab-separated-values-text
+              - public.folder
+              - public.source-code
+              - public.json
+              - public.yaml
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.unfurl.app.preview
+        GENERATE_INFOPLIST_FILE: NO
