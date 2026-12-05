@@ -1,0 +1,311 @@
+.sk-button {
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.sk-button:hover {
+  text-decoration: none;
+}
+
+a.sk-button.sk-button-primary {
+  color: #fff;
+}
+
+.sk-button:focus-visible,
+.download-button:focus-visible {
+  outline: 3px solid #6d8cff;
+  outline-offset: 3px;
+}
+
+.download-button {
+  gap: 0.55rem;
+}
+
+.download-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.download-arrow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: download-arrow-bob 1.5s ease-in-out infinite;
+}
+
+.sk-brand-icon {
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  opacity: 1;
+  visibility: visible;
+  transition: transform 180ms ease;
+}
+
+.sk-brand {
+  gap: 0.65rem;
+}
+
+.download-page {
+  display: grid;
+  min-height: 65vh;
+  padding: clamp(2rem, 7vw, 5rem) 1.25rem;
+  place-items: center;
+  background: #f7f8fa;
+}
+
+.download-panel {
+  box-sizing: border-box;
+  width: min(100%, 680px);
+  padding: clamp(2rem, 6vw, 3.75rem);
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 54px rgb(17 24 39 / 7%);
+  text-align: center;
+}
+
+.download-app-icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.25rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgb(17 24 39 / 14%);
+}
+
+.download-kicker {
+  margin: 0;
+  color: #657080;
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.download-panel h1 {
+  margin: 0.8rem 0;
+  color: #17191f;
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.download-copy {
+  max-width: 46ch;
+  margin: 0 auto;
+  color: #586273;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.download-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.download-actions .sk-button {
+  min-height: 46px;
+  padding-inline: 1.1rem;
+}
+
+.download-panel .sk-button.sk-button-primary {
+  background: #17191f;
+  color: #fff;
+}
+
+.download-secondary {
+  display: inline-flex;
+  min-height: 46px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border: 1px solid #d8dce3;
+  border-radius: 9999px;
+  background: #fff;
+  color: #303744;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.download-secondary:hover {
+  border-color: #b7bfca;
+  color: #17191f;
+  text-decoration: none;
+}
+
+.download-note {
+  margin: 1.4rem 0 0;
+  color: #747d8b;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.sk-nav-link {
+  transition: color 180ms ease;
+}
+
+@keyframes download-arrow-bob {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(2px); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sk-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgb(17 24 39 / 14%);
+  }
+
+  .sk-button-primary:hover {
+    filter: brightness(0.94);
+  }
+
+  .sk-brand:hover .sk-brand-icon {
+    transform: translateY(-1px) scale(1.04);
+  }
+
+  .sk-nav-link:hover {
+    color: #111827;
+  }
+
+  .capture-frame {
+    transition: transform 220ms ease, filter 220ms ease;
+  }
+
+  .capture-frame:hover {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 12px 20px rgb(17 24 39 / 12%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .download-arrow {
+    animation: none;
+  }
+
+  .sk-button,
+  .sk-brand-icon,
+  .sk-nav-link,
+  .capture-frame {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .sk-header-bar {
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .sk-brand {
+    gap: 0.4rem;
+  }
+
+  .sk-brand-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .sk-nav {
+    min-width: 0;
+    gap: 0.5rem;
+  }
+
+  .sk-nav-link {
+    font-size: 0.8125rem;
+  }
+
+  .sk-nav .download-button {
+    min-height: 38px;
+    gap: 0.35rem;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.8125rem;
+  }
+
+  .sk-nav .download-icon {
+    width: 16px;
+    height: 16px;
+    flex-basis: 16px;
+  }
+
+  .download-page {
+    min-height: auto;
+    padding: 2rem 1rem;
+  }
+
+  .download-panel {
+    padding: 2rem 1.25rem;
+  }
+
+  .download-actions {
+    flex-direction: column;
+  }
+
+  .download-actions > * {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .sk-header-bar {
+    gap: 0.375rem;
+    padding-inline: 0.5rem;
+  }
+
+  .sk-brand-icon {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .sk-nav {
+    gap: 0.375rem;
+  }
+
+  .sk-nav-link {
+    display: none;
+  }
+
+  .sk-nav .download-button {
+    gap: 0.25rem;
+    padding-inline: 0.45rem;
+    font-size: 0.75rem;
+  }
+
+  .sk-nav .download-icon {
+    width: 14px;
+    height: 14px;
+    flex-basis: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-scroll-effects .scroll-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 520ms ease, transform 520ms ease;
+  }
+
+  .site-scroll-effects .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

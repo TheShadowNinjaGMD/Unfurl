@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="TheShadowNinjaGMD">
+<meta name="description" content="Unfold source history and release notes.">
+<title>Unfold — Changelog</title>
+<link rel="canonical" href="https://theshadowninjagmd.github.io/Unfurl/changelog.html">
+<link rel="icon" href="unfold-favicon.png">
+<link rel="stylesheet" href="_astro/product.x8if3VD4.css">
+<style>
+.changelog-intro{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.changelog-intro p{max-width:60ch;margin:0;color:#596273;line-height:1.7}
+.changelog-group{margin-top:0}
+.changelog-group h2{margin:0 0 1rem;color:#17191f;font-size:1.5rem;letter-spacing:-.025em}
+.changelog-list{display:grid;gap:.9rem}
+.changelog-entry{padding:1.25rem 1.4rem;border:1px solid #e5e7eb;border-radius:16px;background:#fff;box-shadow:0 8px 26px rgba(17,24,39,.045)}
+.changelog-entry-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.changelog-entry-title{margin:0;color:#17191f;font-size:1.08rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.changelog-entry-title a{color:inherit;text-decoration:none}
+.changelog-entry-title a:hover{text-decoration:underline;text-underline-offset:3px}
+.changelog-entry-meta{color:#747d8b;font-size:.88rem}
+.changelog-entry-copy{margin:.65rem 0 0;color:#4e5867;line-height:1.65;overflow-wrap:anywhere}
+.changelog-release-notes{margin:.75rem 0 0;padding:.85rem 1rem;border-radius:10px;background:#f7f8fa;color:#4e5867;font:inherit;font-size:.93rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.changelog-message{white-space:pre-line}
+.changelog-state{margin:0;padding:.35rem 0;border:0;background:transparent;color:#596273;font-size:.95rem;line-height:1.6}
+.changelog-state a{color:inherit;font-weight:650;text-underline-offset:3px}
+@media(max-width:600px){.changelog-entry{padding:1rem}.changelog-intro{align-items:flex-start}}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-site="unfold">
+<a class="sk-skip" href="#main">Skip to content</a>
+<header class="sk-header"><div class="sk-header-bar">
+<a class="sk-brand" href="index.html" aria-label="Unfold home"><img class="sk-brand-icon" src="_astro/unfold-icon.BBMcOFRA_11sV1S.webp" srcset="_astro/unfold-icon.BBMcOFRA_11sV1S.webp 1x, _astro/unfold-icon.BBMcOFRA_16CU8d.webp 2x, _astro/unfold-icon.BBMcOFRA_ZWdbLv.webp 3x" width="44" height="44" alt="" loading="eager" fetchpriority="high" style="border-radius:28%"><span class="sk-brand-name">Unfold</span></a>
+<nav class="sk-nav" aria-label="Primary">
+<a class="sk-nav-link" href="index.html#formats">Formats</a>
+<a class="sk-nav-link" href="FAQ.html">FAQs</a>
+<a class="sk-button sk-button-primary download-button" href="download.html"><svg class="download-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="download-arrow"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/></g><path d="M5 16v4h14v-4"/></svg><span>Download Unfold</span></a>
+</nav>
+</div></header>
+<main id="main">
+<article class="sk-page">
+<header class="sk-page-heading"><h1>Changelog</h1></header>
+<div class="sk-legal-body">
+<div class="changelog-intro">
+<p>Release notes and recent changes are synced from GitHub whenever this site is published.</p>
+</div>
+<section class="changelog-group" aria-labelledby="release-heading">
+<h2 id="release-heading">Published releases</h2>
+<div class="changelog-list" id="github-releases" aria-live="polite" aria-busy="true"><p class="changelog-state">Loading releases from GitHub…</p></div>
+</section>
+<section class="changelog-group" aria-labelledby="changes-heading">
+<h2 id="changes-heading">Recent changes</h2>
+<div class="changelog-list" id="github-commits" aria-live="polite" aria-busy="true"><p class="changelog-state">Loading recent commits from GitHub…</p></div>
+</section>
+<p><a class="sk-button sk-button-primary" href="https://github.com/TheShadowNinjaGMD/Unfurl/releases">All releases on GitHub</a>
+<a class="sk-button" href="https://github.com/TheShadowNinjaGMD/Unfurl/commits">Browse all commits</a></p>
+</div>
+</article>
+</main>
+<footer class="sk-footer"><div class="sk-footer-inner">
+<p class="sk-footer-copyright">Unfold · Free and open source by TheShadowNinjaGMD · GPL-3.0</p>
+<nav class="sk-footer-nav" aria-label="Project links"><a class="sk-footer-link" href="index.html">Home</a><a class="sk-footer-link" href="privacy.html">Privacy</a><a class="sk-footer-link" href="terms.html">License</a></nav>
+</div></footer>
+<script>
+(() => {
+const repo = "TheShadowNinjaGMD/Unfurl";
+const dateFormat = new Intl.DateTimeFormat(undefined, {year:"numeric",month:"short",day:"numeric"});
+
+function showState(container, message, linkText, href) {
+  container.replaceChildren();
+  const state = document.createElement("p");
+  state.className = "changelog-state";
+  state.textContent = message;
+  if (linkText && href) {
+    state.append(" ");
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = linkText;
+    state.append(link);
+  }
+  container.append(state);
+  container.setAttribute("aria-busy", "false");
+}
+
+function entry(title, date, href) {
+  const article = document.createElement("article");
+  article.className = "changelog-entry";
+  const heading = document.createElement("div");
+  heading.className = "changelog-entry-heading";
+  const titleElement = document.createElement("h3");
+  titleElement.className = "changelog-entry-title";
+  const link = document.createElement("a");
+  link.href = href;
+  link.textContent = title;
+  titleElement.append(link);
+  const time = document.createElement("time");
+  time.className = "changelog-entry-meta";
+  time.dateTime = date;
+  time.textContent = dateFormat.format(new Date(date));
+  heading.append(titleElement, time);
+  article.append(heading);
+  return article;
+}
+
+async function loadChangelog() {
+  const releaseContainer = document.querySelector("#github-releases");
+  const commitContainer = document.querySelector("#github-commits");
+  try {
+    const response = await fetch("assets/changelog.json", {cache:"no-cache"});
+    if (!response.ok) throw new Error(`Changelog snapshot returned ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data.releases) || !Array.isArray(data.commits)) {
+      throw new Error("Changelog snapshot has an unexpected format");
+    }
+
+    releaseContainer.replaceChildren();
+    if (!data.releases.length) {
+      showState(releaseContainer, "No releases have been published yet.");
+    } else {
+      for (const release of data.releases) {
+        const date = release.published_at || release.created_at;
+        if (!date) continue;
+        const tag = release.tag_name || "";
+        const card = entry(release.name || tag || "Release", date,
+          tag ? `https://github.com/${repo}/releases/tag/${encodeURIComponent(tag)}` : `https://github.com/${repo}/releases`);
+        const meta = card.querySelector(".changelog-entry-meta");
+        if (tag) meta.textContent += ` · ${tag}`;
+        if (release.body) {
+          const notes = document.createElement("pre");
+          notes.className = "changelog-release-notes";
+          notes.textContent = release.body;
+          card.append(notes);
+        }
+        releaseContainer.append(card);
+      }
+      if (!releaseContainer.childElementCount) {
+        showState(releaseContainer, "No dated releases were found.", "View releases on GitHub", `https://github.com/${repo}/releases`);
+      } else {
+        releaseContainer.setAttribute("aria-busy", "false");
+      }
+    }
+
+    commitContainer.replaceChildren();
+    const commits = data.commits;
+    if (!commits.length) {
+      showState(commitContainer, "No commits were found.", "Browse GitHub history", `https://github.com/${repo}/commits`);
+      return;
+    }
+    for (const commit of commits) {
+      const message = commit.commit.message || "Commit";
+      const date = commit.commit.author?.date || commit.commit.committer?.date;
+      if (!date) continue;
+      const card = entry(message.split("\n", 1)[0], date,
+        `https://github.com/${repo}/commit/${encodeURIComponent(commit.sha)}`);
+      if (message.includes("\n")) {
+        const details = document.createElement("p");
+        details.className = "changelog-entry-copy changelog-message";
+        details.textContent = message.slice(message.indexOf("\n") + 1).trim();
+        if (details.textContent) card.append(details);
+      }
+      commitContainer.append(card);
+    }
+    if (!commitContainer.childElementCount) {
+      showState(commitContainer, "No dated commits were found.", "Browse GitHub history", `https://github.com/${repo}/commits`);
+      return;
+    }
+    commitContainer.setAttribute("aria-busy", "false");
+  } catch (error) {
+    console.error("Could not load the GitHub changelog snapshot:", error);
+    showState(releaseContainer, "Release notes are unavailable in this copy of the site.", "View releases on GitHub", `https://github.com/${repo}/releases`);
+    showState(commitContainer, "Recent changes are unavailable in this copy of the site.", "Browse commits on GitHub", `https://github.com/${repo}/commits`);
+  }
+}
+
+loadChangelog();
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
