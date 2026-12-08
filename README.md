@@ -1,5 +1,10 @@
 # Unfurl
 
+<!-- badges:begin -->
+![Top language](https://img.shields.io/github/languages/top/TheShadowNinjaGMD/Unfurl)
+[![Stars](https://img.shields.io/github/stars/TheShadowNinjaGMD/Unfurl?style=flat)](https://github.com/TheShadowNinjaGMD/Unfurl/stargazers)
+<!-- badges:end -->
+
 A free, open-source macOS Quick Look extension: press Space in Finder to preview Markdown, source code, folders and CSV/TSV.
 
 Unfurl is an original project. It is inspired by the idea of a "many formats in Quick Look" app, but shares no code, text, icon or assets with any commercial app.
@@ -37,3 +42,16 @@ GPL-3.0 (see `LICENSE`).
 
 - swift-cmark (cmark-gfm), BSD-2-Clause: Markdown rendering
 - highlight.js 11.12.0, BSD-3-Clause, vendored in `UnfurlCore/Sources/UnfurlCore/Resources/`: syntax highlighting
+
+<!-- more-projects:begin -->
+## Check Out My Other Projects
+
+| Project | Type |
+|---|---|
+| [SwiftNote](https://github.com/TheShadowNinjaGMD/SwiftNote) | macOS app |
+| [Timely.app](https://github.com/TheShadowNinjaGMD/Timely.app) | Web app |
+| [cobra-chess](https://github.com/TheShadowNinjaGMD/cobra-chess) | Chess tool |
+| [Focus-Shade](https://github.com/TheShadowNinjaGMD/Focus-Shade) | macOS app |
+| [remindersmenubar](https://github.com/TheShadowNinjaGMD/remindersmenubar) | macOS app |
+| [All projects](https://theshadowninjagmd.github.io/) | Portfolio |
+<!-- more-projects:end -->
